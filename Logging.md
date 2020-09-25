@@ -88,10 +88,12 @@ Sep 25 09:56:38 nu conmon[1927320]:
 ```
 
 Here you can see the translators that would have matched for this url:
+```
 Sep 25 09:56:37 nu conmon[1927320]: (3)(+0000013): Translate: All translator detect calls and RPC calls complete:
 Sep 25 09:56:37 nu conmon[1927320]: (3)(+0000000): #011SAGE Journals: 100
 Sep 25 09:56:37 nu conmon[1927320]: (3)(+0000000): #011Embedded Metadata: 320
 Sep 25 09:56:37 nu conmon[1927320]: (3)(+0000000): #011DOI: 400
+```
 
 The number behind the translator is equal to the "priority" in the translator header. Since SAGE Journals has the lowest value, it will be selected. See also:
 https://www.zotero.org/support/dev/translators/priority
@@ -102,9 +104,9 @@ https://github.com/zotero/zotero/blob/20c8cede4d72e5011bffc2d93a2952613af56c67/c
 However, a translator may also execute another translator.
 
 In this example, the first log entry is:
-Sep 25 09:56:37 nu conmon[1927320]: (3)(+0000000): Translate: Beginning translation with SAGE Journals
+`Sep 25 09:56:37 nu conmon[1927320]: (3)(+0000000): Translate: Beginning translation with SAGE Journals`
 
 But since the SAGE Journals translator is implemented in a way where he calls another translator (RIS), there is also the following entry:
-Sep 25 09:56:38 nu conmon[1927320]: (3)(+0000006): Translate: Beginning translation with RIS
+`Sep 25 09:56:38 nu conmon[1927320]: (3)(+0000006): Translate: Beginning translation with RIS`
 
 So the chosen translator by Zotero is SAGE Journals, which calls RIS only as a subprocess.
